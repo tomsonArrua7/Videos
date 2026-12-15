@@ -154,7 +154,8 @@ def a_mostrar(palabras, pares):
 
 async def sintetizar(texto, destino, rate):
     com = edge_tts.Communicate(texto, EP.VOZ, rate=rate, pitch=getattr(EP, "VOZ_TONO", "+0Hz"),
-                               boundary="WordBoundary")
+                               boundary="WordBoundary",
+                               proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
     palabras = []
     with open(destino, "wb") as f:
         async for trozo in com.stream():
@@ -215,9 +216,39 @@ def con_voz_humana(ruta):
     return bloques, total, "grabación"
 
 
+def maqueta():
+    """Sin voz: cada palabra con un tiempo estimado (unas 2,7 por segundo) y audio en silencio.
+
+    Sirve para ver el diseño, los clips y los subtítulos antes de grabar, o donde no hay
+    internet para la voz sintética: `VOZ_MAQUETA=1 python hacer_video.py dl01`.
+    """
+    os.makedirs(os.path.join(BUILD, "voz"), exist_ok=True)
+    hechas = []
+    for i, b in enumerate(partes(EP.BLOQUES)):
+        decir, mostrar, _ = separar(b["texto"])
+        palabras, t = [], 0.0
+        for w in mostrar.split():
+            limpia = w.strip(PUNTUACION)
+            d = 0.12 + 0.055 * len(limpia)
+            palabras.append({"t": round(t, 3), "d": round(d, 3), "w": limpia})
+            t += d + (0.28 if w[-1] in ",.:;!?…" else 0.06)
+        ruta = os.path.join(BUILD, "voz", f"seg_{i:02d}.wav")
+        habla = palabras[-1]["t"] + palabras[-1]["d"]
+        wavfile.write(ruta, 44100, np.zeros(int((habla + 0.1) * 44100), np.float32))
+        hechas.append({**b, "texto": mostrar, "texto_dicho": decir, "audio": ruta, "palabras": palabras,
+                       "habla": habla, "archivo_dur": habla + 0.1})
+    bloques = unir(hechas, EP.BLOQUES)
+    total = INICIO + sum(b["habla"] + b.get("pausa_despues", 0) for b in bloques) + PAUSA * (len(bloques) - 1)
+    return bloques, total, "maqueta"
+
+
 def main():
     ruta = grabacion_propia()
-    if ruta:
+    sin_voz = "--maqueta" in argumentos() or os.environ.get("VOZ_MAQUETA") == "1"
+    if sin_voz and not ruta:
+        print(f"Episodio {NOMBRE} · MAQUETA sin voz (tiempos estimados)")
+        bloques, total, rate = maqueta()
+    elif ruta:
         print(f"Episodio {NOMBRE} · voz humana ({ruta})")
         bloques, total, rate = con_voz_humana(ruta)
     else:
@@ -253,7 +284,8 @@ def main():
         b["escena_fin"] = bloques[i + 1]["escena_ini"] if i + 1 < len(bloques) else duracion
 
     with open(os.path.join(BUILD, "timeline.json"), "w", encoding="utf-8") as f:
-        json.dump({"duracion": duracion, "voz": "humana" if ruta else EP.VOZ, "velocidad": rate,
+        json.dump({"duracion": duracion, "voz": "humana" if ruta else ("maqueta" if rate == "maqueta" else EP.VOZ),
+                   "velocidad": rate,
                    "bloques": bloques},
                   f, ensure_ascii=False, indent=2)
     for b in bloques:
