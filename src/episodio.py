@@ -14,12 +14,12 @@ CARPETA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "episodios")
 
 
 def disponibles():
-    return sorted(f[:-3] for f in os.listdir(CARPETA) if re.fullmatch(r"ep\d+\.py", f))
+    return sorted(f[:-3] for f in os.listdir(CARPETA) if re.fullmatch(r"(ep|dl)\d+\.py", f))
 
 
 def _elegir():
     for arg in sys.argv[1:]:
-        if re.fullmatch(r"ep\d+", arg):
+        if re.fullmatch(r"(ep|dl)\d+", arg):
             os.environ["EPISODIO"] = arg
     return os.environ.get("EPISODIO") or disponibles()[-1]
 
@@ -35,4 +35,4 @@ SALIDA_PORTADA = os.path.join(RAIZ, "output", f"{NOMBRE}_portada.png")
 
 def argumentos():
     """sys.argv sin el nombre del episodio."""
-    return [a for a in sys.argv[1:] if not re.fullmatch(r"ep\d+", a)]
+    return [a for a in sys.argv[1:] if not re.fullmatch(r"(ep|dl)\d+", a)]

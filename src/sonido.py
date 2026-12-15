@@ -584,18 +584,22 @@ def main():
         pegar(voz, leer_mp3(b["audio"]), b["inicio"])
     voz = procesar_voz(voz)
 
-    mus = musica(dur, E["c_fin_voz"] + 0.15)
+    # un formato puede traer su propia música (por ejemplo, el chiptune de los devlogs)
+    hacer_musica = getattr(EP, "musica", None)
+    mus = (hacer_musica(dur, E["c_fin_voz"] + 0.15, sys.modules[__name__]) if hacer_musica
+           else musica(dur, E["c_fin_voz"] + 0.15))
     mus = mus / (np.max(np.abs(mus)) + 1e-9)
     fx = efectos(dur, L, E)
 
     # ducking: la música baja cuando habla la voz
     ventana = int(0.12 * SR)
     envol = np.convolve(np.abs(voz), np.ones(ventana) / ventana, mode="same")
-    envol = np.clip(envol / (np.percentile(envol[envol > 1e-4], 90) + 1e-9), 0, 1)
+    con_voz = envol[envol > 1e-4]
+    envol = np.clip(envol / (np.percentile(con_voz, 90) + 1e-9), 0, 1) if len(con_voz) else envol * 0
     duck = 1 - 0.55 * envol
     duck = np.convolve(duck, np.ones(ventana) / ventana, mode="same")
 
-    final = 0.95 * voz[:, None] + 0.40 * mus * duck[:, None] + fx[:, None]
+    final = 0.95 * voz[:, None] + 0.40 * getattr(EP, "MUSICA_VOLUMEN", 1.0) * mus * duck[:, None] + fx[:, None]
     final = final / (np.max(np.abs(final)) + 1e-9) * 0.89
 
     guardar(os.path.join(BUILD, "musica.wav"), mus * 0.8)

@@ -25,6 +25,22 @@ Cada guion trae la tabla de escenas, los datos verificados y un texto listo para
 En los episodios de películas, series y dibujos se usan objetos y guiños genéricos: nunca se
 dibujan personajes ni logos con derechos de autor.
 
+## Devlogs de juegos (formato tráiler)
+
+Videos verticales de ~30 s que muestran los juegos del proyecto narrados con **tu voz**: el juego a pantalla
+completa, cortes secos anclados a tus palabras, tipografía sobria y sonido sincronizado con el juego.
+Cada devlog es `src/episodios/dlNN.py` (solo datos: guion, tomas y momentos de sonido) y el formato vive en
+`src/devlog.py`. Los clips van en `clips/`.
+
+| Devlog | Juego | Voz | Video | Guion |
+|---|---|---|---|---|
+| 1 | Eco (prototipo web) | Falta grabar (maqueta) | [`dl01_eco.mp4`](output/dl01_eco.mp4) · [portada](output/dl01_portada.png) | [guion y guía](guiones/dl01_devlog.md) |
+
+```bash
+python hacer_video.py dl01                  # con grabaciones/dl01.m4a
+VOZ_MAQUETA=1 python hacer_video.py dl01    # sin voz, para ver el montaje
+```
+
 ## Cuenta de quiz: Trivia veloz
 
 Foto de perfil con el cronómetro y el "?" de los quiz, pensada para verse recortada en círculo:
