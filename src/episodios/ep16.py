@@ -1,4 +1,4 @@
-"""Episodio 16: quiz de fútbol argentino — cinco clubes, cinco preguntas (voz de Tomás).
+"""Episodio 16: quiz de fútbol argentino — cinco clubes, cinco preguntas (voz grabada en grabaciones/, o Tomás si falta).
 
 Camisetas genéricas con los colores de cada club (sin escudos ni logos), trofeos y un estadio.
 """
@@ -12,7 +12,8 @@ from quiz import signo
 
 SLUG = "quiz_futbol"
 DURACION = 60.0
-VOZ = "es-AR-TomasNeural"
+GRABACION = "grabaciones/ep16"
+VOZ = "es-AR-TomasNeural"             # solo si falta la grabación
 VOZ_TONO = "+2Hz"
 VOZ_VELOCIDAD_MIN = 0
 PALABRAS_CIERRE = ("abajo", "seguinos")

@@ -1,7 +1,7 @@
 # Episodio 15: quiz de cultura general, "5 preguntas"
 
 **Formato:** video vertical 9:16 (1080×1920) · 58 segundos · Shorts / Reels / TikTok.
-**Voz:** `es-AR-TomasNeural` a velocidad natural (+0 %). Whisper entendió el 100 % del guion.
+**Voz:** tu grabación (`grabaciones/ep15.*`) cuando la subas; mientras tanto, `es-AR-TomasNeural` a velocidad natural (+0 %). Whisper entendió el 100 % del guion.
 **Imágenes:** todo original (un murciélago, una ardilla, un fémur, un tiburón en rayos X, planetas y un mar de islas).
 
 Cada pregunta sigue el ritmo del quiz: la pregunta, las opciones A/B/C, 3 segundos de reloj con tic-tac y la respuesta con la opción correcta en verde (ver `src/quiz.py`).
@@ -17,6 +17,27 @@ Cada pregunta sigue el ritmo del quiz: la pregunta, las opciones A/B/C, 3 segund
 | 0:54 – 0:58 | **Cierre** | "¿Cuántas acertaste? Comentalo abajo y seguinos para más." | — | Cinco tarjetas en zigzag, **¿CUÁNTAS ACERTASTE?** y **SEGUIR → SIGUIENDO** |
 
 Las respuestas van en B, A, C, B, A. Las preguntas van de más fácil a más difícil.
+
+## Guion para grabar
+
+Leé los 7 bloques **en un solo audio**, con uno o dos segundos de silencio entre bloque y bloque.
+En cada pregunta, después de hacerla, hacé una pausa corta antes de la respuesta. No hace falta contar: el reloj de 3 segundos lo agrega el video.
+
+> **1 · Gancho:** ¡Cinco preguntas de cultura general, tres segundos cada una! ¿Cuántas acertás?
+>
+> **2 · El mamífero:** Uno: ¿cuál es el único mamífero que puede volar? *(pausa corta)* ¡El murciélago! La ardilla voladora solo planea.
+>
+> **3 · El hueso:** Dos: ¿cuál es el hueso más largo de tu cuerpo? *(pausa corta)* ¡El fémur! Mide casi un cuarto de tu altura.
+>
+> **4 · El tiburón:** Tres: ¿cuántos huesos tiene un tiburón? *(pausa corta)* ¡Ninguno! Su esqueleto es de cartílago, como tu nariz.
+>
+> **5 · Las lunas:** Cuatro: ¿qué planeta tiene más lunas? *(pausa corta)* ¡Saturno! Tiene más de doscientas.
+>
+> **6 · Las islas:** Cinco: ¿qué país tiene más islas en el mundo? *(pausa corta)* ¡Suecia! Tiene más de doscientas mil.
+>
+> **7 · Cierre:** ¿Cuántas acertaste? Comentalo abajo y seguinos para más.
+
+Subilo como `grabaciones/ep15.m4a` (o la extensión que tenga). Los consejos para grabar están en [`grabaciones/LEEME.md`](../grabaciones/LEEME.md).
 
 ## Datos verificados
 

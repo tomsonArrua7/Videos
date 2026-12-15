@@ -1,4 +1,4 @@
-"""Episodio 14: más curiosidades de películas (voz de Tomás, Argentina).
+"""Episodio 14: más curiosidades de películas (voz grabada en grabaciones/, o Tomás si falta).
 
 El Padrino, Monsters Inc. y Rocky, con objetos genéricos (un gato en un sillón, una bola de
 pelo azul con ojos, una máquina de escribir y guantes de boxeo): ningún personaje ni logo.
@@ -13,7 +13,8 @@ from dibujo import (W, Capa, a_imagen, cartel, chispas, componer, e_back, e_in_o
 
 SLUG = "peliculas_5"
 DURACION = 30.0
-VOZ = "es-AR-TomasNeural"
+GRABACION = "grabaciones/ep14"
+VOZ = "es-AR-TomasNeural"             # solo si falta la grabación
 VOZ_TONO = "+2Hz"
 VOZ_VELOCIDAD_MIN = 0
 GANCHO_ETIQUETA = "DE PELÍCULAS 5"

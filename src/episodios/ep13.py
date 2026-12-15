@@ -1,4 +1,4 @@
-"""Episodio 13: secretos de películas (voz de Tomás, Argentina).
+"""Episodio 13: secretos de películas (voz grabada en grabaciones/, o Tomás si falta).
 
 Matrix, Tiburón y El Señor de los Anillos, con objetos genéricos (letras verdes, sushi, una
 aleta mecánica, una bota y un casco): ningún personaje ni logo con derechos de autor.
@@ -14,7 +14,8 @@ from dibujo import (H, W, Capa, a_imagen, cartel, chispas, componer, e_back, e_i
 
 SLUG = "peliculas_4"
 DURACION = 30.0
-VOZ = "es-AR-TomasNeural"
+GRABACION = "grabaciones/ep13"
+VOZ = "es-AR-TomasNeural"             # solo si falta la grabación
 VOZ_TONO = "+2Hz"
 VOZ_VELOCIDAD_MIN = 0
 GANCHO_ETIQUETA = "DE PELÍCULAS 4"

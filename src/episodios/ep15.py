@@ -1,4 +1,4 @@
-"""Episodio 15: quiz de cultura general — cinco preguntas nuevas (voz de Tomás).
+"""Episodio 15: quiz de cultura general — cinco preguntas nuevas (voz grabada en grabaciones/, o Tomás si falta).
 
 Las piezas del quiz están en quiz.py; acá van las preguntas y los dibujos (un murciélago,
 un fémur, un tiburón en rayos X, Saturno con sus lunas y un mar lleno de islas).
@@ -14,7 +14,8 @@ from quiz import signo
 
 SLUG = "quiz_cultura"
 DURACION = 58.0                       # cinco preguntas con 3 s para pensar cada una
-VOZ = "es-AR-TomasNeural"
+GRABACION = "grabaciones/ep15"
+VOZ = "es-AR-TomasNeural"             # solo si falta la grabación
 VOZ_TONO = "+2Hz"
 VOZ_VELOCIDAD_MIN = 0
 PALABRAS_CIERRE = ("abajo", "seguinos")
