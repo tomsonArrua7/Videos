@@ -32,13 +32,11 @@ completa, cortes secos anclados a tus palabras, tipografía sobria y sonido sinc
 Cada devlog es `src/episodios/dlNN.py` (solo datos: guion, tomas y momentos de sonido) y el formato vive en
 `src/devlog.py`. Los clips van en `clips/`.
 
-| Devlog | Juego | Voz | Video | Guion |
-|---|---|---|---|---|
-| 1 | Eco (prototipo web) | Falta grabar (maqueta) | [`dl01_eco.mp4`](output/dl01_eco.mp4) · [portada](output/dl01_portada.png) | [guion y guía](guiones/dl01_devlog.md) |
+Todavía no hay devlogs: el primero va a ser de **Ruta de Hierro** cuando haya material del juego.
 
 ```bash
-python hacer_video.py dl01                  # con grabaciones/dl01.m4a
-VOZ_MAQUETA=1 python hacer_video.py dl01    # sin voz, para ver el montaje
+python hacer_video.py dlNN                  # con grabaciones/dlNN.m4a
+VOZ_MAQUETA=1 python hacer_video.py dlNN    # sin voz, para ver el montaje
 ```
 
 ## Cuenta de quiz: Trivia veloz
