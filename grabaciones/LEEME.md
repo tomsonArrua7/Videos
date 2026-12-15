@@ -10,6 +10,8 @@ grabaciones/ep09.m4a      (o .mp3, .ogg, .opus, .wav, .aac, .flac, .webm, .mp4, 
 lo recorta, lo sincroniza con las animaciones y los subtítulos, y arma el video.
 El guion para leer y los consejos para grabar están en [`guiones/ep09_cuerpo_humano.md`](../guiones/ep09_cuerpo_humano.md).
 
+**Pendientes:** los episodios 13 a 16 ya buscan `grabaciones/ep13.*` a `ep16.*`. Los cuatro guiones juntos, listos para leer desde el celular, están en [`GUIONES_ep13_a_ep16.md`](GUIONES_ep13_a_ep16.md).
+
 ## Cómo subir el audio desde el celular
 
 1. En GitHub, entrá al repositorio y elegí la rama `claude/animated-curiosities-video-0lcxhr`.
