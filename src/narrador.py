@@ -4,8 +4,9 @@ Por ahora el personaje es una sola imagen (PNG transparente). Se anima con la vo
   · cuando hablás se estira y rebota un poco, más cuanto más fuerte hablás;
   · en silencio respira y se balancea;
   · entra a cuadro desde abajo con un salto y puede inclinarse hacia lo que señala.
-Cuando estén las capas (bocas, ojos, expresiones) se suman en `Narrador.capas` y la boca
-pasa a elegirse por el volumen de cada momento.
+  · cambia de pose (con un saltito) según el guion de poses de cada video, y puede mirar
+    para el otro lado (espejo).
+Las poses llegan del diseño del personaje en /mnt/project-files/personaje/poses/.
 
 Prueba rápida (personaje + un tramo de una grabación tuya):
     cd src && python narrador.py ../grabaciones/ep09.m4a 0 9   # -> output/prueba_narrador.mp4
@@ -39,16 +40,33 @@ def envolvente_voz(x, sr=SR, fps=FPS):
     return out
 
 
+def _cargar(ruta, alto):
+    im = Image.open(ruta).convert("RGBA")
+    im = im.crop(im.getchannel("A").getbbox())
+    return im.resize((int(im.width * alto / im.height), alto), Image.LANCZOS)
+
+
 class Narrador:
-    def __init__(self, ruta, alto=900):
-        im = Image.open(ruta).convert("RGBA")
-        im = im.crop(im.getchannel("A").getbbox())
-        k = alto / im.height
-        self.im = im.resize((int(im.width * k), alto), Image.LANCZOS)
-        a = self.im.getchannel("A").filter(ImageFilter.GaussianBlur(18))
-        self.sombra = Image.new("RGBA", self.im.size, (0, 0, 0, 0))
+    """`poses`: {nombre: ruta.png} (o una sola ruta). `guion`: [(segundo, pose, espejo)] ordenado:
+    desde ese segundo se usa esa pose (espejo=True la da vuelta para que mire al otro lado)."""
+
+    def __init__(self, poses, alto=900, guion=None):
+        if isinstance(poses, str):
+            poses = {"base": poses}
+        self.poses = {k: _cargar(r, alto) for k, r in poses.items()}
+        self.guion = guion or [(0.0, next(iter(self.poses)), False)]
+        base = next(iter(self.poses.values()))
+        a = base.getchannel("A").filter(ImageFilter.GaussianBlur(18))
+        self.sombra = Image.new("RGBA", base.size, (0, 0, 0, 0))
         self.sombra.putalpha(a.point(lambda v: int(v * 0.55)))
-        self.capas = {}
+
+    def pose_en(self, t):
+        actual, desde = self.guion[0], 0.0
+        for paso in self.guion:
+            if paso[0] <= t:
+                actual, desde = paso, paso[0]
+        im = self.poses[actual[1]]
+        return (im.transpose(Image.FLIP_LEFT_RIGHT) if len(actual) > 2 and actual[2] else im), t - desde
 
     def dibujar(self, fr, t, voz, x, y, entra=0.0, inclina=0.0):
         """Dibuja al personaje con los pies en (x, y). `voz` = nivel de 0 a 1 en este cuadro."""
@@ -56,12 +74,17 @@ class Narrador:
         if u <= 0:
             return
         salto = 0.0 if u >= 1 else (1 - u) ** 2 * 420 - math.sin(math.pi * min(1, u)) * 60
+        im_pose, cambio = self.pose_en(t)
+        if 0 <= cambio < 0.22 and t - entra > 0.5:      # saltito al cambiar de pose
+            salto -= math.sin(math.pi * cambio / 0.22) * 40
         respira = math.sin(t * 2.4) * 0.012
         estira = 1 + respira + 0.055 * voz
         ancho = 1 - 0.5 * (estira - 1)
         rebote = -18 * voz - 4 * math.sin(t * 2.4)
         rot = inclina + 2.2 * math.sin(t * 1.3) + 3.5 * voz * math.sin(t * 9)
-        im = self.im.resize((int(self.im.width * ancho), int(self.im.height * estira)), Image.BICUBIC)
+        if 0 <= cambio < 0.22:
+            estira += 0.06 * math.sin(math.pi * cambio / 0.22)
+        im = im_pose.resize((int(im_pose.width * ancho), int(im_pose.height * estira)), Image.BICUBIC)
         im = im.rotate(rot, resample=Image.BICUBIC, expand=True, center=(im.width / 2, im.height))
         cx, base = x, y + salto + rebote
         sombra = self.sombra.resize((int(self.sombra.width * 1.05), int(self.sombra.height * 0.18)))
